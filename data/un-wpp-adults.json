@@ -1,0 +1,54 @@
+{
+  "source": "UN World Population Prospects 2024, population by 5-year age group, medium variant",
+  "sourceUrl": "https://population.un.org/wpp/downloads",
+  "fileUrl": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationByAge5GroupSex_Medium.csv.gz",
+  "retrieved": "2026-12-05",
+  "year": 2025,
+  "note": "Mid-year projection. Adults are people aged 20 and over, matching the UBS Global Wealth Report.",
+  "countries": {
+    "USA": {
+      "population": 347275808,
+      "adults20plus": 265065975
+    },
+    "JPN": {
+      "population": 123103479,
+      "adults20plus": 103610421
+    },
+    "KOR": {
+      "population": 51667032,
+      "adults20plus": 44085926
+    },
+    "FRA": {
+      "population": 66650802,
+      "adults20plus": 51678580
+    },
+    "GBR": {
+      "population": 69551334,
+      "adults20plus": 53535882
+    },
+    "ESP": {
+      "population": 47889959,
+      "adults20plus": 39265481
+    },
+    "ITA": {
+      "population": 59146261,
+      "adults20plus": 49344759
+    },
+    "DEU": {
+      "population": 84075076,
+      "adults20plus": 68531546
+    },
+    "IRL": {
+      "population": 5308040,
+      "adults20plus": 3979181
+    },
+    "SGP": {
+      "population": 5870751,
+      "adults20plus": 4880103
+    },
+    "HKG": {
+      "population": 7396076,
+      "adults20plus": 6352188
+    }
+  }
+}

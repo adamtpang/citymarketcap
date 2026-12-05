@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens, direction C ("civic report"): a white page, ink text,
+ * serif headlines, and one vermilion accent that does the pointing
+ * (rank numbers, the wealth bars, links). Every colour on the site
+ * comes from this list.
+ */
+:root {
+  --background: #ffffff; /* page */
+  --foreground: #121212; /* ink: body text, rules that close a table */
+  --ink-soft: #3a3a3a; /* lede and long-form text */
+  --muted: #5f5f5f; /* secondary labels, 6.4:1 on white */
+  --line: #e6e3df; /* hairlines between rows */
+  --panel: #f7f5f2; /* quiet fills: table header on hover, code */
+  --accent: #b3361f; /* vermilion: rank numbers, bars, links, focus */
+  --accent-strong: #8a2716; /* link hover */
+  --selection: #f6d9d2; /* selected text */
+
+  /*
+   * Motion. Colour changes ease; presses and small moves use a strong
+   * ease-out so the answer lands on the click. Nothing runs longer than 200ms.
+   */
+  --ease: cubic-bezier(0.33, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-quick: 150ms;
+  --dur-press: 140ms;
+  --dur-turn: 200ms;
+
+  /* Glass masthead: page colour at 72%, blurred and saturated underneath. */
+  --glass: color-mix(in srgb, var(--background) 72%, transparent);
+  --glass-blur: blur(20px) saturate(180%);
+  /* Height of the sticky masthead, so the table header can sit under it. */
+  --masthead-h: 6.25rem;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --masthead-h: 4.25rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #141312;
+    --foreground: #edebe7;
+    --ink-soft: #d2cfca;
+    --muted: #a8a39c;
+    --line: #2e2b28;
+    --panel: #1c1a18;
+    --accent: #e8735c;
+    --accent-strong: #f29a87;
+    --selection: #5a2a20;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-panel: var(--panel);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-source-serif);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-variant-numeric: lining-nums;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--foreground);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+a,
+button,
+td {
+  transition:
+    color var(--dur-quick) var(--ease),
+    background-color var(--dur-quick) var(--ease),
+    text-decoration-color var(--dur-quick) var(--ease),
+    transform var(--dur-press) var(--ease-out);
+}
+
+/*
+ * The masthead is a glass layer: the table scrolls underneath it, blurred.
+ * Falls back to a solid bar where blur is missing, or where the reader has
+ * asked for less transparency or more contrast.
+ */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--background);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass {
+    background: var(--background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* A sort arrow turns instead of being swapped for another glyph. */
+.turn {
+  display: inline-block;
+  transition: transform var(--dur-turn) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a,
+  button,
+  td,
+  .turn {
+    transition-property: color, background-color, text-decoration-color;
+  }
+  button:active {
+    transform: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* A plain underlined link in the accent colour. */
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.link:hover {
+  color: var(--accent-strong);
+  text-decoration-color: currentColor;
+}
+
+.prose-plain {
+  font-size: 1.0625rem;
+  color: var(--ink-soft);
+}
+.prose-plain h2 {
+  font-family: var(--font-serif);
+  color: var(--foreground);
+  font-size: 1.625rem;
+  line-height: 1.2;
+  font-weight: 600;
+  margin-top: 2.75rem;
+  margin-bottom: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--foreground);
+}
+.prose-plain h3 {
+  color: var(--foreground);
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.prose-plain p,
+.prose-plain ul,
+.prose-plain ol,
+.prose-plain blockquote {
+  margin-bottom: 0.9rem;
+  line-height: 1.65;
+}
+.prose-plain ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-plain ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose-plain strong {
+  color: var(--foreground);
+}
+.prose-plain a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+.prose-plain a:hover {
+  color: var(--accent-strong);
+  text-decoration-color: currentColor;
+}
+.prose-plain blockquote {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.45;
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+  color: var(--foreground);
+}
+.prose-plain code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--panel);
+  padding: 0.1rem 0.3rem;
+  border-radius: 2px;
+}
