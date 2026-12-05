@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>citymarketcap</title>
+    <meta
+      name="description"
+      content="A ranked list of cities by estimated value. Sources and methods first. The full app is being built."
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f4ef;
+        --ink: #161616;
+        --muted: #5a5a5a;
+        --line: #d9d4c8;
+        --accent: #0b3d2e;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      main {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 3.5rem 1.25rem 4rem;
+      }
+      h1 {
+        font-size: 2rem;
+        letter-spacing: -0.03em;
+        margin: 0 0 0.5rem;
+      }
+      p { margin: 0 0 1rem; }
+      .muted { color: var(--muted); }
+      a { color: var(--accent); }
+      ul { padding-left: 1.2rem; }
+      li { margin: 0.3rem 0; }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 2rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>citymarketcap</h1>
+      <p>A ranked list of cities by estimated value, the way markets already list coins, companies, people, and countries.</p>
+      <p class="muted">
+        This URL is reserved. The first version of the table is being built from
+        public sources. Every number will carry a source link, or will be labeled
+        as an estimate with the inputs shown.
+      </p>
+      <hr />
+      <p>In the meantime:</p>
+      <ul>
+        <li>
+          <a href="https://github.com/adamtpang/citymarketcap">GitHub repository</a>
+          (context and methodology notes)
+        </li>
+        <li>
+          Inspiration:
+          <a href="https://www.youtube.com/watch?v=FooIE_R_SHg">Could India Build Its Own Dubai? Nikhil Kamath x Balaji Srinivasan</a>
+        </li>
+        <li>
+          Country-level sibling:
+          <a href="https://countriesmarketcap.com">countriesmarketcap.com</a>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>
