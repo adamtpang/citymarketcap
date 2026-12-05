@@ -1,0 +1,34 @@
+{
+  "source": "UBS Global Wealth Report 2026, table \"Wealth per adult: the top 30\" (PDF page 14)",
+  "sourceUrl": "https://www.ubs.com/global/en/wealthmanagement/insights/global-wealth-report-clients.html",
+  "fileUrl": "https://www.ubs.com/content/dam/assets/wm/static/gwr/global-wealth-report-en-2026.pdf",
+  "retrieved": "2026-12-05",
+  "asOf": "2025-12-31",
+  "note": "Average (mean) wealth per adult in nominal US dollars at the end of 2025. Copied by hand from the report table. UBS defines an adult as a person aged 20 or over.",
+  "averageWealthPerAdultUsd": {
+    "USA": 696277,
+    "HKG": 648267,
+    "SGP": 527217,
+    "DEU": 346613,
+    "FRA": 341359,
+    "IRL": 314167,
+    "KOR": 311260,
+    "ESP": 306412,
+    "GBR": 292808,
+    "ITA": 279439,
+    "JPN": 211846
+  },
+  "medianWealthPerAdultUsd": {
+    "USA": 68998,
+    "HKG": 187968,
+    "SGP": 96434,
+    "DEU": 53485,
+    "FRA": 121898,
+    "IRL": 98413,
+    "KOR": 101739,
+    "ESP": 111575,
+    "GBR": 125335,
+    "ITA": 131001,
+    "JPN": 135745
+  }
+}

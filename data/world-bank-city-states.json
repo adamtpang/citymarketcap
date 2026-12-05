@@ -1,0 +1,21 @@
+{
+  "source": "World Bank, World Development Indicators",
+  "retrieved": "2026-12-05",
+  "lastUpdated": "2026-11-11",
+  "year": 2021,
+  "note": "Used only for Singapore and Hong Kong SAR, which the OECD metro database does not cover. Fetched from the public World Bank API (no key).",
+  "series": {
+    "NY.GDP.MKTP.PP.CD": {
+      "name": "GDP, PPP (current international $)",
+      "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.PP.CD?locations=SG-HK",
+      "apiUrl": "https://api.worldbank.org/v2/country/SGP;HKG/indicator/NY.GDP.MKTP.PP.CD?date=2021&format=json",
+      "values": { "SGP": 730724326968.531, "HKG": 488411631115.747 }
+    },
+    "SP.POP.TOTL": {
+      "name": "Population, total",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=SG-HK",
+      "apiUrl": "https://api.worldbank.org/v2/country/SGP;HKG/indicator/SP.POP.TOTL?date=2021&format=json",
+      "values": { "SGP": 5453566, "HKG": 7413100 }
+    }
+  }
+}
