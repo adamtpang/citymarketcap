@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <article className="prose-plain max-w-3xl">
-      <h1 className="text-3xl font-semibold tracking-tight">About</h1>
+      <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">About</h1>
       <p>
         citymarketcap ranks the world&apos;s cities the way CoinMarketCap ranks coins and CompaniesMarketCap ranks
         companies: one comparable number per city, with the method and sources in the open.

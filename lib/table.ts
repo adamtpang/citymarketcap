@@ -7,6 +7,7 @@ export type TableRow = {
   name: string;
   country: string;
   definitionShort: string;
+  isCityState: boolean;
   wealthEstimate: number;
   populationWealth: number;
   gdp: number;
@@ -14,7 +15,7 @@ export type TableRow = {
   gdpShare: number;
 };
 
-export type SortKey = Exclude<keyof TableRow, "slug" | "country" | "definitionShort">;
+export type SortKey = Exclude<keyof TableRow, "slug" | "country" | "definitionShort" | "isCityState">;
 
 export function toTableRow(c: RankedCity): TableRow {
   return {
@@ -23,6 +24,7 @@ export function toTableRow(c: RankedCity): TableRow {
     name: c.name,
     country: c.country,
     definitionShort: c.definitionShort,
+    isCityState: c.isCityState,
     wealthEstimate: c.metrics.wealthEstimate.value,
     populationWealth: c.metrics.populationWealth.value,
     gdp: c.metrics.gdp.value,

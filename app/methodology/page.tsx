@@ -20,7 +20,7 @@ export default function MethodologyPage() {
 
   return (
     <article className="prose-plain max-w-3xl">
-      <h1 className="text-3xl font-semibold tracking-tight">Methodology</h1>
+      <h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-5xl">Methodology</h1>
       <p className="text-sm text-muted">Last updated {LAST_UPDATED}.</p>
 
       <p>

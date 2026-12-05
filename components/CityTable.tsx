@@ -9,26 +9,36 @@ import { sortRows, type SortKey, type TableRow } from "@/lib/table";
 type Column = {
   key: SortKey;
   label: string;
-  sub: string;
+  sub?: string;
   numeric: boolean;
-  estimate?: boolean;
+  /** Hidden on phones; the city page carries these figures. */
+  wide?: boolean;
 };
 
 const COLUMNS: Column[] = [
-  { key: "rank", label: "#", sub: "", numeric: true },
-  { key: "name", label: "City", sub: "", numeric: false },
-  { key: "wealthEstimate", label: "Est. wealth", sub: "stock, USD", numeric: true, estimate: true },
-  { key: "populationWealth", label: "Pop. × avg wealth", sub: "stock, USD", numeric: true, estimate: true },
-  { key: "gdp", label: "GDP", sub: "flow, USD PPP", numeric: true },
-  { key: "population", label: "Population", sub: "people", numeric: true },
-  { key: "gdpShare", label: "GDP share", sub: "of country", numeric: true },
+  { key: "rank", label: "Rank", numeric: false },
+  { key: "name", label: "City", numeric: false },
+  { key: "wealthEstimate", label: "Est. wealth", sub: "estimate, USD", numeric: true },
+  { key: "gdp", label: "GDP", sub: "per year, PPP", numeric: true, wide: true },
+  { key: "population", label: "People", numeric: true, wide: true },
+  { key: "gdpShare", label: "GDP share", sub: "of country", numeric: true, wide: true },
 ];
+
+/** A thin bar drawn to scale against the largest estimate in the whole list. */
+function WealthBar({ value, max }: { value: number; max: number }) {
+  return (
+    <div className="h-[3px] w-full" aria-hidden>
+      <div className="h-full bg-accent" style={{ width: `${Math.max((value / max) * 100, 0.5)}%` }} />
+    </div>
+  );
+}
 
 export function CityTable({ rows }: { rows: TableRow[] }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [sortKey, setSortKey] = useState<SortKey>("rank");
   const [descending, setDescending] = useState(false);
+  const max = useMemo(() => Math.max(...rows.map((r) => r.wealthEstimate)), [rows]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -44,107 +54,115 @@ export function CityTable({ rows }: { rows: TableRow[] }) {
     } else {
       setSortKey(col.key);
       // Big numbers first by default; rank and name read top to bottom.
-      setDescending(col.numeric && col.key !== "rank");
+      setDescending(col.numeric);
     }
+  }
+
+  function header(col: Column, extra = "") {
+    const active = col.key === sortKey;
+    return (
+      <th
+        key={col.key}
+        scope="col"
+        aria-sort={active ? (descending ? "descending" : "ascending") : "none"}
+        className={`border-b border-foreground px-2 pb-2.5 pt-1 align-bottom font-semibold ${col.numeric ? "text-right" : "text-left"} ${col.wide ? "hidden md:table-cell" : ""} ${extra}`}
+      >
+        <button
+          type="button"
+          onClick={() => onSort(col)}
+          className={`inline-flex flex-col py-1 hover:text-accent active:scale-[0.97] ${col.numeric ? "items-end" : "items-start"}`}
+        >
+          <span className="whitespace-nowrap">
+            {col.label}
+            <span aria-hidden className={`ml-1 inline-block w-2 text-accent ${active ? "" : "invisible"}`}>
+              {descending ? "↓" : "↑"}
+            </span>
+          </span>
+          {col.sub && <span className="whitespace-nowrap text-xs font-normal text-muted">{col.sub}</span>}
+        </button>
+      </th>
+    );
   }
 
   return (
     <div>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <label className="flex items-center gap-2 text-sm">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <label className="flex w-full items-center gap-2 border border-line bg-background px-3 py-2 text-[15px] focus-within:border-foreground sm:w-72">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-muted" aria-hidden>
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-4-4" />
+          </svg>
           <span className="sr-only">Search cities</span>
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search city or country"
-            className="w-64 rounded-md border border-line bg-background px-3 py-1.5 text-sm outline-none focus:border-accent"
+            placeholder={`Search ${rows.length} cities or a country`}
+            className="w-full bg-transparent outline-none placeholder:text-muted focus-visible:outline-none"
           />
         </label>
-        <p className="text-xs text-muted">
-          {visible.length} of {rows.length} cities. Click a column to sort.
+        <p className="text-sm text-muted">
+          {visible.length === rows.length ? `${rows.length} cities` : `${visible.length} of ${rows.length} cities`}. Click
+          a column to sort.
         </p>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-line">
-        <table className="w-full min-w-[760px] border-collapse text-sm tabular-nums">
-          <thead className="sticky top-0 bg-panel text-left">
-            <tr>
-              {COLUMNS.map((col) => {
-                const active = col.key === sortKey;
-                return (
-                  <th
-                    key={col.key}
-                    scope="col"
-                    aria-sort={active ? (descending ? "descending" : "ascending") : "none"}
-                    className={`border-b border-line px-3 py-2 font-medium ${col.numeric && col.key !== "rank" ? "text-right" : ""} ${col.key === "name" ? "sticky left-0 bg-panel" : ""}`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => onSort(col)}
-                      className={`inline-flex flex-col ${col.numeric && col.key !== "rank" ? "items-end" : "items-start"} hover:text-accent`}
-                    >
-                      <span className="whitespace-nowrap">
-                        {col.label}
-                        {active && <span aria-hidden> {descending ? "↓" : "↑"}</span>}
-                      </span>
-                      {(col.sub || col.estimate) && (
-                        <span className="whitespace-nowrap text-[11px] font-normal text-muted">
-                          {col.estimate && (
-                            <span className="mr-1 rounded bg-amber-100 px-1 text-[10px] font-semibold uppercase text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">
-                              estimate
-                            </span>
-                          )}
-                          {col.sub}
-                        </span>
-                      )}
-                    </button>
-                  </th>
-                );
-              })}
+      <table className="w-full border-collapse text-base tabular-nums">
+        <thead>
+          <tr>
+            {header(COLUMNS[0], "w-14")}
+            {header(COLUMNS[1])}
+            {header(COLUMNS[2], "w-28")}
+            <th scope="col" className="hidden w-[22%] border-b border-foreground lg:table-cell">
+              <span className="sr-only">Estimated wealth, drawn to scale</span>
+            </th>
+            {header(COLUMNS[3])}
+            {header(COLUMNS[4])}
+            {header(COLUMNS[5])}
+          </tr>
+        </thead>
+        <tbody>
+          {visible.map((r) => (
+            <tr
+              key={r.slug}
+              onClick={() => router.push(`/city/${r.slug}`)}
+              className="cursor-pointer border-b border-line hover:bg-panel"
+            >
+              <td className="px-2 py-3 align-baseline font-serif text-xl text-accent">{r.rank}</td>
+              <td className="px-2 py-3 align-baseline">
+                <Link href={`/city/${r.slug}`} className="font-semibold hover:text-accent" onClick={(e) => e.stopPropagation()}>
+                  {r.name}
+                </Link>
+                <span className="block text-sm text-muted sm:inline sm:text-base">
+                  <span className="hidden sm:inline">, </span>
+                  {r.isCityState ? "city-state" : r.country}
+                </span>
+                <div className="mt-2 lg:hidden">
+                  <WealthBar value={r.wealthEstimate} max={max} />
+                </div>
+              </td>
+              <td className="px-2 py-3 text-right align-baseline font-bold">{formatUsd(r.wealthEstimate)}</td>
+              <td className="hidden px-2 py-3 align-middle lg:table-cell">
+                <WealthBar value={r.wealthEstimate} max={max} />
+              </td>
+              <td className="hidden px-2 py-3 text-right align-baseline md:table-cell">{formatUsd(r.gdp)}</td>
+              <td className="hidden px-2 py-3 text-right align-baseline md:table-cell">{formatPersons(r.population)}</td>
+              <td className="hidden px-2 py-3 text-right align-baseline md:table-cell">{formatPercent(r.gdpShare)}</td>
             </tr>
-          </thead>
-          <tbody>
-            {visible.map((r) => (
-              <tr
-                key={r.slug}
-                onClick={() => router.push(`/city/${r.slug}`)}
-                className="cursor-pointer border-b border-line last:border-0 hover:bg-panel"
-              >
-                <td className="px-3 py-2.5 text-muted">{r.rank}</td>
-                <td className="sticky left-0 bg-background px-3 py-2.5">
-                  <Link
-                    href={`/city/${r.slug}`}
-                    className="font-medium hover:text-accent"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    {r.name}
-                  </Link>
-                  <div className="text-xs text-muted">
-                    {r.country} · {r.definitionShort}
-                  </div>
-                </td>
-                <td className="px-3 py-2.5 text-right font-semibold">{formatUsd(r.wealthEstimate)}</td>
-                <td className="px-3 py-2.5 text-right">{formatUsd(r.populationWealth)}</td>
-                <td className="px-3 py-2.5 text-right">{formatUsd(r.gdp)}</td>
-                <td className="px-3 py-2.5 text-right">{formatPersons(r.population)}</td>
-                <td className="px-3 py-2.5 text-right">{formatPercent(r.gdpShare)}</td>
-              </tr>
-            ))}
-            {visible.length === 0 && (
-              <tr>
-                <td colSpan={COLUMNS.length} className="px-3 py-8 text-center text-muted">
-                  No city matches &ldquo;{query}&rdquo;. The v1 list is short on purpose; see the{" "}
-                  <Link href="/methodology#coverage" className="underline">
-                    coverage notes
-                  </Link>
-                  .
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+          ))}
+          {visible.length === 0 && (
+            <tr>
+              <td colSpan={7} className="px-2 py-10 text-center text-muted">
+                No city matches &ldquo;{query}&rdquo;. The list is short on purpose; see the{" "}
+                <Link href="/methodology#coverage" className="link">
+                  coverage notes
+                </Link>
+                .
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
     </div>
   );
 }
