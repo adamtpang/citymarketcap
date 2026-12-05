@@ -33,19 +33,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <header className="mx-auto w-full max-w-5xl px-5 pt-5 sm:px-8">
-          <nav className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b-[3px] border-double border-foreground pb-3">
-            <Link href="/" className="font-serif text-xl font-bold tracking-tight hover:text-accent sm:text-2xl">
+        <header className="glass sticky top-0 z-30">
+          <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+          <nav className="flex min-h-[var(--masthead-h)] flex-wrap items-end justify-between gap-x-6 border-b-[3px] border-double border-foreground pb-1">
+            <Link href="/" className="py-2 font-serif text-xl font-bold tracking-tight hover:text-accent sm:text-2xl">
               City Market Cap
             </Link>
-            <div className="flex gap-5 text-[15px]">
+            {/* Text on glass gets a touch more weight and contrast than on paper. */}
+            <div className="flex gap-5 text-[15px] font-medium tracking-[0.005em]">
               {NAV.map((item) => (
-                <Link key={item.href} href={item.href} className="py-2 text-muted hover:text-foreground">
+                <Link key={item.href} href={item.href} className="py-2.5 text-ink-soft hover:text-accent">
                   {item.label}
                 </Link>
               ))}
             </div>
           </nav>
+          </div>
         </header>
         <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-8 sm:px-8 sm:py-10">{children}</main>
         <footer className="mx-auto w-full max-w-5xl px-5 sm:px-8">

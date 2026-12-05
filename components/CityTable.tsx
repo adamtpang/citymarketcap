@@ -65,7 +65,7 @@ export function CityTable({ rows }: { rows: TableRow[] }) {
         key={col.key}
         scope="col"
         aria-sort={active ? (descending ? "descending" : "ascending") : "none"}
-        className={`border-b border-foreground px-2 pb-2.5 pt-1 align-bottom font-semibold ${col.numeric ? "text-right" : "text-left"} ${col.wide ? "hidden md:table-cell" : ""} ${extra}`}
+        className={`sticky top-[var(--masthead-h)] z-10 border-b border-foreground bg-background px-2 pb-2.5 pt-3 align-bottom font-semibold ${col.numeric ? "text-right" : "text-left"} ${col.wide ? "hidden md:table-cell" : ""} ${extra}`}
       >
         <button
           type="button"
@@ -74,8 +74,8 @@ export function CityTable({ rows }: { rows: TableRow[] }) {
         >
           <span className="whitespace-nowrap">
             {col.label}
-            <span aria-hidden className={`ml-1 inline-block w-2 text-accent ${active ? "" : "invisible"}`}>
-              {descending ? "↓" : "↑"}
+            <span aria-hidden className={`turn ml-1 w-2 text-accent ${active ? "" : "invisible"}`} style={{ transform: descending ? "rotate(180deg)" : "none" }}>
+              ↑
             </span>
           </span>
           {col.sub && <span className="whitespace-nowrap text-xs font-normal text-muted">{col.sub}</span>}
@@ -87,7 +87,7 @@ export function CityTable({ rows }: { rows: TableRow[] }) {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <label className="flex w-full items-center gap-2 border border-line bg-background px-3 py-2 text-[15px] focus-within:border-foreground sm:w-72">
+        <label className="flex w-full items-center gap-2 border border-line bg-background px-3 py-2 text-[15px] [transition:border-color_var(--dur-quick)_var(--ease)] focus-within:border-foreground sm:w-72">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-muted" aria-hidden>
             <circle cx="11" cy="11" r="7" />
             <path d="M20 20l-4-4" />
@@ -107,13 +107,13 @@ export function CityTable({ rows }: { rows: TableRow[] }) {
         </p>
       </div>
 
-      <table className="w-full border-collapse text-base tabular-nums">
+      <table className="w-full border-separate border-spacing-0 text-base tabular-nums">
         <thead>
           <tr>
             {header(COLUMNS[0], "w-14")}
             {header(COLUMNS[1])}
             {header(COLUMNS[2], "w-28")}
-            <th scope="col" className="hidden w-[22%] border-b border-foreground lg:table-cell">
+            <th scope="col" className="sticky top-[var(--masthead-h)] z-10 hidden w-[22%] border-b border-foreground bg-background lg:table-cell">
               <span className="sr-only">Estimated wealth, drawn to scale</span>
             </th>
             {header(COLUMNS[3])}
@@ -126,7 +126,7 @@ export function CityTable({ rows }: { rows: TableRow[] }) {
             <tr
               key={r.slug}
               onClick={() => router.push(`/city/${r.slug}`)}
-              className="cursor-pointer border-b border-line hover:bg-panel"
+              className="cursor-pointer [&>td]:border-b [&>td]:border-line hover:[&>td]:bg-panel"
             >
               <td className="px-2 py-3 align-baseline font-serif text-xl text-accent">{r.rank}</td>
               <td className="px-2 py-3 align-baseline">

@@ -17,10 +17,27 @@
   --accent-strong: #8a2716; /* link hover */
   --selection: #f6d9d2; /* selected text */
 
-  /* Motion: one duration for colour changes, one for presses. */
-  --ease: cubic-bezier(0.2, 0, 0, 1);
+  /*
+   * Motion. Colour changes ease; presses and small moves use a strong
+   * ease-out so the answer lands on the click. Nothing runs longer than 200ms.
+   */
+  --ease: cubic-bezier(0.33, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --dur-quick: 150ms;
-  --dur-press: 120ms;
+  --dur-press: 140ms;
+  --dur-turn: 200ms;
+
+  /* Glass masthead: page colour at 72%, blurred and saturated underneath. */
+  --glass: color-mix(in srgb, var(--background) 72%, transparent);
+  --glass-blur: blur(20px) saturate(180%);
+  /* Height of the sticky masthead, so the table header can sit under it. */
+  --masthead-h: 6.25rem;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --masthead-h: 4.25rem;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -69,11 +86,54 @@ h3 {
 }
 
 a,
-button {
+button,
+td {
   transition:
     color var(--dur-quick) var(--ease),
     background-color var(--dur-quick) var(--ease),
-    transform var(--dur-press) var(--ease);
+    text-decoration-color var(--dur-quick) var(--ease),
+    transform var(--dur-press) var(--ease-out);
+}
+
+/*
+ * The masthead is a glass layer: the table scrolls underneath it, blurred.
+ * Falls back to a solid bar where blur is missing, or where the reader has
+ * asked for less transparency or more contrast.
+ */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--background);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass {
+    background: var(--background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* A sort arrow turns instead of being swapped for another glyph. */
+.turn {
+  display: inline-block;
+  transition: transform var(--dur-turn) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a,
+  button,
+  td,
+  .turn {
+    transition-property: color, background-color, text-decoration-color;
+  }
+  button:active {
+    transform: none !important;
+  }
 }
 
 :focus-visible {
@@ -86,11 +146,13 @@ button {
 .link {
   color: var(--accent);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
   text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .link:hover {
   color: var(--accent-strong);
+  text-decoration-color: currentColor;
 }
 
 .prose-plain {
@@ -135,12 +197,14 @@ button {
 .prose-plain a {
   color: var(--accent);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
   text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
   font-variant-numeric: tabular-nums;
 }
 .prose-plain a:hover {
   color: var(--accent-strong);
+  text-decoration-color: currentColor;
 }
 .prose-plain blockquote {
   font-family: var(--font-serif);
